@@ -10,3 +10,7 @@ eda_raw.pdf
 eda_report.html
 # scratch file written and removed by tests/test_data.py
 tests/temp_test_data.csv
+# intermediate files from build_report_pdf.sh and build_slides_pdf.sh
+report_raw.pdf
+report.html
+slides.html

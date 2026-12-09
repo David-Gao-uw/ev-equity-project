@@ -12,7 +12,10 @@ Usage::
     python src/data.py
 """
 
+from __future__ import annotations
+
 import os
+from typing import Optional
 
 import pandas as pd
 
@@ -86,7 +89,7 @@ MONTH_NAMES = [
 PSEUDO_ZIPS = ("00000", "99999")
 
 
-def normalize_zip(values):
+def normalize_zip(values: pd.Series) -> pd.Series:
     """Return a Series of five-digit ZIP codes, with unusable values as NA.
 
     Raw files mix formats: numeric ZIPs lose their leading zero when read as
@@ -102,7 +105,10 @@ def normalize_zip(values):
     return text.where(valid)
 
 
-def load_ev_population(path=EV_POPULATION_PATH, nrows=None):
+def load_ev_population(
+    path: str = EV_POPULATION_PATH,
+    nrows: Optional[int] = None,
+) -> pd.DataFrame:
     """Load the registered-EV population file, one row per vehicle.
 
     ``Postal Code`` is read as text so that leading zeros survive, and a
@@ -122,7 +128,10 @@ def load_ev_population(path=EV_POPULATION_PATH, nrows=None):
     return frame
 
 
-def load_ev_transactions(path=EV_TRANSACTIONS_PATH, nrows=None):
+def load_ev_transactions(
+    path: str = EV_TRANSACTIONS_PATH,
+    nrows: Optional[int] = None,
+) -> pd.DataFrame:
     """Load the title/registration transaction file, one row per event.
 
     Only the columns needed for the research questions are read; the file is
@@ -139,7 +148,10 @@ def load_ev_transactions(path=EV_TRANSACTIONS_PATH, nrows=None):
     return frame
 
 
-def load_irs_zip_income(path=IRS_INCOME_PATH, nrows=None):
+def load_irs_zip_income(
+    path: str = IRS_INCOME_PATH,
+    nrows: Optional[int] = None,
+) -> pd.DataFrame:
     """Load IRS ZIP-level income aggregates for Washington State.
 
     The file stacks one row per ZIP and AGI bracket.  Rows for the state
@@ -158,7 +170,10 @@ def load_irs_zip_income(path=IRS_INCOME_PATH, nrows=None):
     return frame
 
 
-def income_profile(irs_frame, min_returns=MIN_RETURNS):
+def income_profile(
+    irs_frame: pd.DataFrame,
+    min_returns: int = MIN_RETURNS,
+) -> pd.DataFrame:
     """Collapse IRS brackets to one row per ZIP with average AGI per return.
 
     Returns a frame with ``ZIP``, ``RETURNS``, ``TOTAL_AGI`` and ``AVG_AGI``,
@@ -174,7 +189,7 @@ def income_profile(irs_frame, min_returns=MIN_RETURNS):
     return grouped.reset_index(drop=True)
 
 
-def add_income_quartile(profile):
+def add_income_quartile(profile: pd.DataFrame) -> pd.DataFrame:
     """Assign return-weighted income quartiles, 1 = lowest average income.
 
     ZIPs are sorted by ``AVG_AGI`` and each is placed by the share of all
@@ -192,7 +207,7 @@ def add_income_quartile(profile):
     return result.sort_index()
 
 
-def zip_ev_counts(pop_frame):
+def zip_ev_counts(pop_frame: pd.DataFrame) -> pd.DataFrame:
     """Aggregate the population file to one row per ZIP.
 
     Vehicles are deduplicated on ``DOL Vehicle ID`` before counting:
@@ -211,7 +226,7 @@ def zip_ev_counts(pop_frame):
     return grouped
 
 
-def add_date_columns(tx_frame):
+def add_date_columns(tx_frame: pd.DataFrame) -> pd.DataFrame:
     """Return a copy of ``tx_frame`` with its date split into numbers.
 
     ``Transaction Date`` is text such as ``"October 26 2026"``.  The copy
@@ -232,12 +247,15 @@ def add_date_columns(tx_frame):
     return result
 
 
-def acquisitions(tx_frame):
+def acquisitions(tx_frame: pd.DataFrame) -> pd.DataFrame:
     """Return only the title events, i.e. changes of ownership."""
     return tx_frame[tx_frame["Transaction Type"].isin(ACQUISITION_TYPES)]
 
 
-def zip_condition_counts(tx_frame, acquisitions_only=True):
+def zip_condition_counts(
+    tx_frame: pd.DataFrame,
+    acquisitions_only: bool = True,
+) -> pd.DataFrame:
     """Count new versus used vehicles per ZIP.
 
     By default only title events are counted, because nearly half of all
@@ -258,7 +276,7 @@ def zip_condition_counts(tx_frame, acquisitions_only=True):
     return counts.reset_index()
 
 
-def new_titles_by_county(tx_frame):
+def new_titles_by_county(tx_frame: pd.DataFrame) -> pd.DataFrame:
     """Count new-vehicle original titles per year and WA county (RQ3).
 
     Returns a Year-by-County table of counts, zero-filled.  Only Washington
@@ -278,7 +296,11 @@ def new_titles_by_county(tx_frame):
     )
 
 
-def used_sales(tx_frame, min_price=MIN_SALE_PRICE, max_price=MAX_SALE_PRICE):
+def used_sales(
+    tx_frame: pd.DataFrame,
+    min_price: int = MIN_SALE_PRICE,
+    max_price: int = MAX_SALE_PRICE,
+) -> pd.DataFrame:
     """Return the used sales usable for RQ4, with ``ABOVE_THRESHOLD`` added.
 
     A row is kept when it is a used vehicle with a market price inside
@@ -295,7 +317,7 @@ def used_sales(tx_frame, min_price=MIN_SALE_PRICE, max_price=MAX_SALE_PRICE):
     return result
 
 
-def main():
+def main() -> None:
     """Run every loader and report basic shape information."""
     population = load_ev_population()
     print(f"EV population : {population.shape}")

@@ -9,8 +9,11 @@ Usage::
     MPLCONFIGDIR=.mplcache python src/eda_report.py
 """
 
+from __future__ import annotations
+
 import json
 import os
+from typing import Any, Dict, List
 
 import matplotlib
 import matplotlib.pyplot as plt
@@ -60,7 +63,7 @@ YEAR_TICKS = [2012, 2016, 2020, 2024, 2028]
 FIGSIZE = (4.4, 2.5)
 
 
-def seven_number(series):
+def seven_number(series: pd.Series) -> Dict[str, float]:
     """Return the seven-number summary of a quantitative variable."""
     clean = pd.to_numeric(series, errors="coerce").dropna()
     summary = clean.describe()
@@ -76,7 +79,7 @@ def seven_number(series):
     }
 
 
-def missing_report(frame, name):
+def missing_report(frame: pd.DataFrame, name: str) -> Dict[str, Any]:
     """Report missingness per column as counts and percentages."""
     counts = frame.isna().sum()
     total_cells = frame.shape[0] * frame.shape[1]
@@ -98,7 +101,7 @@ def missing_report(frame, name):
     }
 
 
-def series_to_dict(series, digits=None):
+def series_to_dict(series: pd.Series, digits: int = None) -> Dict[str, float]:
     """Turn a Series into a ``{label: number}`` dict for the JSON file.
 
     With ``digits`` left as ``None`` the values are whole counts; otherwise
@@ -113,7 +116,7 @@ def series_to_dict(series, digits=None):
     return result
 
 
-def table_to_dict(table):
+def table_to_dict(table: pd.DataFrame) -> Dict[str, Dict[str, int]]:
     """Turn a table of counts into a nested ``{row: {column: count}}``."""
     result = {}
     for row in table.index:
@@ -121,7 +124,11 @@ def table_to_dict(table):
     return result
 
 
-def value_counts(frame, column, limit=None):
+def value_counts(
+    frame: pd.DataFrame,
+    column: str,
+    limit: int = None,
+) -> Dict[str, int]:
     """Return the values of a categorical column with their counts.
 
     Missing values are counted under the label ``"(missing)"`` whether pandas
@@ -135,7 +142,11 @@ def value_counts(frame, column, limit=None):
     return series_to_dict(counts)
 
 
-def count_table(frame, row_column, column_column):
+def count_table(
+    frame: pd.DataFrame,
+    row_column: str,
+    column_column: str,
+) -> pd.DataFrame:
     """Count the rows of ``frame`` for every pair of values in two columns."""
     return (
         frame.groupby([row_column, column_column])
@@ -144,7 +155,7 @@ def count_table(frame, row_column, column_column):
     )
 
 
-def chi_square(table):
+def chi_square(table: pd.DataFrame) -> Dict[str, Any]:
     """Run a chi-square test of independence and add Cramér's V."""
     values = np.array(table, dtype=float)
     chi2, p_value, dof, expected = stats.chi2_contingency(values)
@@ -160,12 +171,12 @@ def chi_square(table):
     }
 
 
-def is_wa_zip(zips):
+def is_wa_zip(zips: pd.Series) -> pd.Series:
     """Return a boolean Series marking Washington ZIP codes."""
     return zips.str[:3].astype(int).between(WA_ZIP3_LOW, WA_ZIP3_HIGH)
 
 
-def check_unique(frame, column):
+def check_unique(frame: pd.DataFrame, column: str) -> None:
     """Raise ``ValueError`` unless every value of ``column`` is distinct.
 
     Called on the "one" side of each merge, so a duplicated key can never
@@ -175,17 +186,17 @@ def check_unique(frame, column):
         raise ValueError(f"{column} is not unique; the merge would add rows")
 
 
-def file_columns(path):
+def file_columns(path: str) -> List[str]:
     """Return the number of columns in a CSV file's header."""
     return int(pd.read_csv(path, nrows=0).shape[1])
 
 
-def share(numerator, denominator, digits=4):
+def share(numerator: float, denominator: float, digits: int = 4) -> float:
     """Return ``numerator / denominator`` as a rounded float."""
     return round(float(numerator) / float(denominator), digits)
 
 
-def count_true(values):
+def count_true(values: pd.Series) -> int:
     """Return how many items of a list are True."""
     total = 0
     for value in values:
@@ -194,7 +205,7 @@ def count_true(values):
     return total
 
 
-def style_axes(ax, title):
+def style_axes(ax: plt.Axes, title: str) -> None:
     """Give every chart the same title size and a quiet frame and grid."""
     ax.set_title(title, fontsize=10.5)
     ax.spines["top"].set_visible(False)
@@ -203,7 +214,7 @@ def style_axes(ax, title):
     ax.set_axisbelow(True)
 
 
-def label_ticks(ax, axis, style):
+def label_ticks(ax: plt.Axes, axis: str, style: str) -> None:
     """Relabel the visible ticks of one axis.
 
     ``axis`` is ``"x"`` or ``"y"``; ``style`` is ``"comma"`` (12,345),
@@ -235,7 +246,7 @@ def label_ticks(ax, axis, style):
         ax.set_yticklabels(labels)
 
 
-def save_figure(fig, name):
+def save_figure(fig: plt.Figure, name: str) -> str:
     """Save a figure at a print-friendly resolution and close it."""
     path = os.path.join(FIG_DIR, name)
     fig.tight_layout()
@@ -244,14 +255,14 @@ def save_figure(fig, name):
     return path
 
 
-def quartile_axis(ax):
+def quartile_axis(ax: plt.Axes) -> None:
     """Label the x-axis with the four income quartiles."""
     ax.set_xticks(QUARTILES)
     ax.set_xticklabels(QUARTILE_LABELS)
     ax.set_xlabel("Return-weighted income quartile")
 
 
-def quartile_table(merged):
+def quartile_table(merged: pd.DataFrame) -> pd.DataFrame:
     """Sum new and used counts per income quartile."""
     return (
         merged.groupby("INCOME_QUARTILE")[["New", "Used"]]
@@ -260,7 +271,7 @@ def quartile_table(merged):
     )
 
 
-def used_share_by_quartile(table):
+def used_share_by_quartile(table: pd.DataFrame) -> pd.DataFrame:
     """Return the used share of each quartile row of a New/Used table."""
     result = {}
     for q in QUARTILES:
@@ -268,7 +279,7 @@ def used_share_by_quartile(table):
     return result
 
 
-def profile_population(pop):
+def profile_population(pop: pd.DataFrame) -> Dict[str, Any]:
     """Summarise D1 and draw Figures 1-2."""
     researched = pop[pop["Electric Range"] > 0]
     is_bev = pop["Electric Vehicle Type"] == data.BEV
@@ -333,7 +344,10 @@ def profile_population(pop):
     return result
 
 
-def profile_transactions(tx, sales):
+def profile_transactions(
+    tx: pd.DataFrame,
+    sales: pd.DataFrame,
+) -> Dict[str, Any]:
     """Summarise D2 and draw Figures 3-5.
 
     Returns the summary and a ``{year: months covered}`` dict for RQ3.
@@ -449,7 +463,7 @@ def profile_transactions(tx, sales):
     return result, months
 
 
-def yearly_growth(counts):
+def yearly_growth(counts: pd.DataFrame) -> pd.DataFrame:
     """Return year-over-year growth and its three-year trailing mean.
 
     ``counts`` is a Series indexed by consecutive years.  Both results are
@@ -470,7 +484,10 @@ def yearly_growth(counts):
     return growth, trailing
 
 
-def profile_new_registrations(tx, months):
+def profile_new_registrations(
+    tx: pd.DataFrame,
+    months: Dict[int, int],
+) -> Dict[str, Any]:
     """Summarise the RQ3 inputs (new EV titles by county) and draw Figure 6."""
     table = data.new_titles_by_county(tx)
     full_years = []
@@ -515,7 +532,7 @@ def profile_new_registrations(tx, months):
     return result
 
 
-def profile_income(irs_raw):
+def profile_income(irs_raw: pd.DataFrame) -> Dict[str, Any]:
     """Summarise D3, draw Figures 7-8, and return the quartiled profile."""
     profile = data.add_income_quartile(data.income_profile(irs_raw))
     unfiltered = data.income_profile(irs_raw, min_returns=0)
@@ -605,7 +622,10 @@ def profile_income(irs_raw):
     return result, profile
 
 
-def regional_check(merged, min_zips=10):
+def regional_check(
+    merged: pd.DataFrame,
+    min_zips: int = 10,
+) -> Dict[str, Any]:
     """Check whether EV density clusters by three-digit ZIP region.
 
     A plain permutation test treats every ZIP as exchangeable.  If some
@@ -645,7 +665,10 @@ def regional_check(merged, min_zips=10):
     }
 
 
-def join_population_income(pop, profile):
+def join_population_income(
+    pop: pd.DataFrame,
+    profile: pd.DataFrame,
+) -> Dict[str, Any]:
     """Profile the D1 x D3 join (RQ1) and draw Figures 9-10."""
     evzip = data.zip_ev_counts(pop)
     check_unique(evzip, "ZIP")
@@ -752,14 +775,20 @@ def join_population_income(pop, profile):
     return result
 
 
-def merge_with_income(counts, profile):
+def merge_with_income(
+    counts: pd.DataFrame,
+    profile: pd.DataFrame,
+) -> pd.DataFrame:
     """Merge per-ZIP new/used counts with the income profile, one-to-one."""
     check_unique(counts, "ZIP")
     check_unique(profile, "ZIP")
     return counts.merge(profile, on="ZIP", how="inner")
 
 
-def join_transactions_income(tx, profile):
+def join_transactions_income(
+    tx: pd.DataFrame,
+    profile: pd.DataFrame,
+) -> Dict[str, Any]:
     """Profile the D2 x D3 join (RQ2) and draw Figures 11-12."""
     acquired = data.acquisitions(tx)
     repeat_used = (
@@ -857,7 +886,7 @@ def join_transactions_income(tx, profile):
     return result
 
 
-def range_group(ranges):
+def range_group(ranges: pd.Series) -> pd.Series:
     """Label each electric range as unknown (0), 1-29 miles, or 30+ miles.
 
     A missing range gets no label, so it is left out of the counts.
@@ -868,7 +897,11 @@ def range_group(ranges):
     return groups.where(ranges.notna())
 
 
-def join_transactions_population(tx, pop, sales):
+def join_transactions_population(
+    tx: pd.DataFrame,
+    pop: pd.DataFrame,
+    sales: pd.DataFrame,
+) -> Dict[str, Any]:
     """Profile the D2 x D1 join (RQ4) and draw Figures 13-14."""
     d1 = pop[["DOL Vehicle ID", CAFV, "Electric Range"]].rename(
         columns={"Electric Range": "D1_RANGE"}
@@ -981,7 +1014,10 @@ def join_transactions_population(tx, pop, sales):
     return result
 
 
-def describe_rq4_sample(tx, sales):
+def describe_rq4_sample(
+    tx: pd.DataFrame,
+    sales: pd.DataFrame,
+) -> Dict[str, Any]:
     """Summarise the used-sale sample that RQ4 will analyse."""
     used = tx["New or Used Vehicle"] == "Used"
     in_band = tx["Sale Price"].between(data.MIN_SALE_PRICE,
@@ -1010,7 +1046,10 @@ def describe_rq4_sample(tx, sales):
     }
 
 
-def assumption_checks(tx, sales):
+def assumption_checks(
+    tx: pd.DataFrame,
+    sales: pd.DataFrame,
+) -> Dict[str, Any]:
     """Check the assumptions behind the planned RQ4 tests and the flag."""
     flag = tx[FLAG].astype(str) == "True"
     researched = tx["Electric Range"] > 0
@@ -1048,7 +1087,7 @@ def assumption_checks(tx, sales):
     }
 
 
-def main():
+def main() -> None:
     """Compute all EDA statistics and render all figures."""
     os.makedirs(FIG_DIR, exist_ok=True)
     os.makedirs(NOTE_DIR, exist_ok=True)

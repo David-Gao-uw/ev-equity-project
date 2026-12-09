@@ -11,7 +11,10 @@ Usage::
     python src/download.py
 """
 
+from __future__ import annotations
+
 import os
+from typing import Optional
 import sys
 import urllib.request
 
@@ -43,7 +46,7 @@ SOURCES = [
 ]
 
 
-def count_rows(path):
+def count_rows(path: str) -> int:
     """Return the number of data rows (header excluded) in a CSV file."""
     lines = 0
     with open(path, "r", encoding="utf-8", errors="replace") as handle:
@@ -52,7 +55,7 @@ def count_rows(path):
     return max(lines - 1, 0)
 
 
-def download(url, dest):
+def download(url: str, dest: str) -> None:
     """Download ``url`` to ``dest`` unless the file already exists.
 
     The file is written under a ``.part`` name and renamed only once the
@@ -76,7 +79,11 @@ def download(url, dest):
     os.replace(partial, dest)
 
 
-def verify(path, expected_bytes, expected_rows):
+def verify(
+    path: str,
+    expected_bytes: int,
+    expected_rows: Optional[int],
+) -> bool:
     """Print and sanity-check the size and row count of a downloaded file."""
     size = os.path.getsize(path)
     rows = count_rows(path)
@@ -92,7 +99,7 @@ def verify(path, expected_bytes, expected_rows):
     return status == "ok"
 
 
-def main():
+def main() -> int:
     """Download and verify every source file."""
     os.makedirs(DATA_DIR, exist_ok=True)
     results = []

@@ -44,7 +44,7 @@ the most careful statistics.
 
 ## Data and Method
 
-**3 public datasets, 546k rows joined on three keys**
+**3 public datasets, combined in three joins**
 
 | | |
 |---|---|

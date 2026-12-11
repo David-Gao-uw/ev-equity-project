@@ -209,6 +209,7 @@ def rq1_income_gradient(pop: pd.DataFrame, income: pd.DataFrame) -> Dict:
         "bev_p": float(chi_p),
         "bev_cramers_v": round(cramers_v(chi2, table), 4),
         "bev_min_expected": round(float(expected.min()), 1),
+        "bev_test_vehicles": int(table.sum()),
         "quartile_median_income": {
             str(q): round(float(v), 1)
             for q, v in merged.groupby("INCOME_QUARTILE")["AVG_AGI"]
@@ -397,6 +398,11 @@ def rq4_policy_threshold(tx: pd.DataFrame, pop: pd.DataFrame) -> Dict:
     per_mile_pct = float((np.exp(interaction) - 1) * 100)
     jump = float(model.params["above"])
     jump_pct = float((np.exp(jump) - 1) * 100)
+    # The report quotes these on the percent scale, so convert them here
+    # rather than by hand: e^b - 1 is not symmetric around the estimate.
+    jump_low, jump_high = model.conf_int().loc["above"]
+    slope_above = float(model.params["range_c"] + interaction)
+    odometer_10k = float(model.params["odometer"]) * 10000
 
     # Local robustness check: inside a narrow band around the cutoff the
     # two groups come from similar model generations, so a raw comparison is
@@ -418,10 +424,14 @@ def rq4_policy_threshold(tx: pd.DataFrame, pop: pd.DataFrame) -> Dict:
     sample = usable.sample(n=min(4000, len(usable)), random_state=SEED)
     ax.scatter(sample["ev_range"], sample["log_price"], s=4, alpha=0.15,
                color="#718096", label="Used sales (4,000 shown)")
-    grid = np.linspace(1, 337, 200)
-    centred = grid - data.HB2042_RANGE_MILES
-    for side, colour, label in ((0, COLOR_LOW, "Below 30 miles"),
-                                (1, COLOR_HIGH, "30 miles or more")):
+    cutoff = data.HB2042_RANGE_MILES
+    # Draw each segment only over its own side of the cutoff: extending the
+    # below-30 slope to 337 miles would plot a prediction with no data.
+    for side, colour, label, grid in (
+        (0, COLOR_LOW, "Below 30 miles", np.linspace(1, cutoff, 50)),
+        (1, COLOR_HIGH, "30 miles or more", np.linspace(cutoff, 337, 200)),
+    ):
+        centred = grid - cutoff
         frame = pd.DataFrame({"const": 1.0, "range_c": centred,
                               "above": float(side),
                               "model_year": float(usable["model_year"].mean()),
@@ -490,6 +500,23 @@ def rq4_policy_threshold(tx: pd.DataFrame, pop: pd.DataFrame) -> Dict:
         "interaction_pct_per_mile": round(per_mile_pct, 4),
         "jump_at_30_log": round(jump, 6),
         "jump_at_30_pct": round(jump_pct, 3),
+        "jump_at_30_pct_ci": [
+            round(float((np.exp(jump_low) - 1) * 100), 3),
+            round(float((np.exp(jump_high) - 1) * 100), 3),
+        ],
+        "interaction_pct_ci": [
+            round(float((np.exp(low) - 1) * 100), 3),
+            round(float((np.exp(high) - 1) * 100), 3),
+        ],
+        "slope_above_pct_per_mile": round(
+            float((np.exp(slope_above) - 1) * 100), 3
+        ),
+        "model_year_pct": round(
+            float((np.exp(model.params["model_year"]) - 1) * 100), 3
+        ),
+        "odometer_pct_per_10k_miles": round(
+            float((np.exp(odometer_10k) - 1) * 100), 3
+        ),
         "slope_below_pct_per_mile": round(
             float((np.exp(model.params["range_c"]) - 1) * 100), 3
         ),

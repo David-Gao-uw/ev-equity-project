@@ -10,9 +10,9 @@ subtitle: "CSE 163 Final Project — Part 3: Report"
 ## 2. Summary of Questions and Results
 
 1. **Is EV ownership across Washington ZIP codes associated with average income, and how large is the gradient?** Yes, strongly: Spearman's ρ = 0.775 (95% bootstrap interval 0.72–0.82), and the median ZIP moves from 27 to 144 EVs per 1,000 tax returns between the poorest and richest quartiles — a 5.3× spread.
-2. **Do used EVs reach lower-income ZIP codes than new ones?** Yes. Among changes of ownership, used cars are 46.2% of acquisitions in the poorest quartile and 30.7% in the richest, a gradient that reverses once registration renewals are excluded from the count.
-3. **Is EV adoption spreading beyond King County?** Yes. King County's share of new EV titles fell from 64% in 2016 to 51% in 2025, and every one of the 39 counties now records new titles; statewide new titles fell 8.0% in 2025 after a decade of growth.
-4. **Does the 30-mile HB 2042 range threshold appear in used-EV prices?** Yes, weakly but precisely. After controlling for model year and odometer, a used EV listed at 30–39 miles is about 4.7% more expensive than the trend line through shorter-range cars (p ≈ 1 × 10⁻⁷), and each additional mile of range is worth 4.2 percentage points more above the threshold than below it.
+2. **Do used EVs reach lower-income ZIP codes than new ones?** Yes. Among changes of ownership, used cars are 46.2% of acquisitions in the poorest quartile and 30.7% in the richest, a gradient that is visible only once registration renewals are excluded from the count.
+3. **Is EV adoption spreading beyond King County?** Yes. King County's share of new EV titles fell from 64% in 2016 to 51% in 2025, and every one of the 39 counties now records new titles; statewide new titles fell 8.0% in 2025, the first decline since 2019.
+4. **Does the 30-mile HB 2042 range threshold appear in used-EV prices?** Yes, but the effect is small. After controlling for model year and odometer, a used EV just above 30 miles sells for about 4.7% more than the trend through shorter-range cars predicts (95% CI 2.9%–6.5%, p ≈ 1 × 10⁻⁷), and each additional mile of range is worth 4.2 percentage points more above the threshold than below it.
 
 ## 3. Motivation
 
@@ -81,11 +81,11 @@ The gradient is not driven by one place: dropping ZIP 98134, an industrial distr
 
 | | Q1 (lowest) | Q2 | Q3 | Q4 (highest) |
 |---|---|---|---|---|
-| Median income per return | \$65.3k | \$83.1k | \$104.3k | \$164.5k |
+| Median income per return | \$65.3k | \$82.9k | \$103.8k | \$165.7k |
 | Median EVs per 1,000 returns | 27.3 | 50.2 | 84.6 | 143.7 |
 | BEV share of EVs | 75.6% | 78.1% | 79.9% | 83.2% |
 
-: Table 2. EV density and powertrain mix by income quartile (n = 491 ZIPs).
+: Table 3. EV density and powertrain mix by income quartile (n = 491 ZIPs).
 
 Figure 1 shows the relationship and Figure 2 the quartile medians. The 5.3× spread across quartiles is the quantitative core of the equity claim: EV ownership in Washington is not merely correlated with income, it is organised by it.
 
@@ -93,7 +93,7 @@ Figure 1 shows the relationship and Figure 2 the quartile medians. The 5.3× spr
 
 ![Figure 2. The median top-quartile ZIP has 5.3 times the EV density of the bottom quartile.](figures/fig10_ev_density_by_quartile.png)
 
-Income predicts *how many* EVs a ZIP has far better than *which kind*: the BEV share rises only 7.6 points across the full income range (χ² = 1,382, n = 304,246, V = 0.068, p ≈ 3 × 10⁻²⁹⁹). Plug-in hybrids and battery-electric cars are distributed across the income range; the concentration is in the volume of adoption.
+Income predicts *how many* EVs a ZIP has far better than *which kind*: the BEV share rises only 7.6 points across the full income range (χ² = 1,382, n = 302,726, V = 0.068, p ≈ 3 × 10⁻²⁹⁹). Plug-in hybrids and battery-electric cars are distributed across the income range; the concentration is in the volume of adoption.
 
 Figure 3 shows the bootstrap distribution. Its width is the honest precision of the estimate: even at the interval's lower bound, the gradient is strong.
 
@@ -101,7 +101,7 @@ Figure 3 shows the bootstrap distribution. Its width is the honest precision of 
 
 ### 7.2 RQ2 — used EVs do reach lower-income ZIPs
 
-Among 495,739 acquisitions in 495 matched ZIPs, the used share falls monotonically with income: **46.2% → 42.4% → 39.8% → 30.7%** from the poorest to the richest quartile (χ² = 7,518.9, p < 10⁻³⁰⁰, Cramér's V = 0.123; minimum expected cell 21,238). Across ZIPs rather than quartiles, the correlation between income and used share is ρ = −0.538.
+Among 495,739 acquisitions in 495 matched ZIPs, the used share falls monotonically with income: **46.2% → 42.4% → 39.8% → 30.7%** from the poorest to the richest quartile (Figure 4; χ² = 7,518.9, p < 10⁻³⁰⁰, Cramér's V = 0.123; minimum expected cell 21,238). Across ZIPs rather than quartiles, the correlation between income and used share is ρ = −0.538.
 
 The result survives the obvious objection that popular models are sold several times: restricting to one acquisition per vehicle and condition gives 39.3% → 36.3% → 34.4% → 27.0% with V = 0.102, the same direction and a slightly smaller magnitude.
 
@@ -111,11 +111,11 @@ The result survives the obvious objection that popular models are sold several t
 
 The implication is that the secondary market is not neutral. A subsidy whose benefit concentrates in high-income new-car purchases is partly recovered later: the cheapest EVs entering low-income ZIPs are overwhelmingly cars someone else bought new. This is the most policy-relevant finding in the project, because it suggests the tax expenditure buys two things at once — new-car adoption now, and a supply of affordable used EVs later.
 
-The effect is real but moderate: V = 0.123 is a small-to-medium association, so income explains the used share only partly, and the richest quartile still records 71,000 used acquisitions.
+The effect is real but moderate: V = 0.123 is a small-to-medium association, so income explains the used share only partly, and the richest quartile still records 71,000 used acquisitions — 2.7 times the poorest quartile's count, because its total volume is four times larger (Figure 5).
 
 ### 7.3 RQ3 — adoption is spreading, and it just contracted
 
-King County's share of new EV titles fell from **64% in 2016 to 51% in 2025**, with all 39 Washington counties recording new titles by the end of the period. The trailing three-year mean of statewide new titles rose every year to 54,199 in 2025.
+King County's share of new EV titles fell from **64% in 2016 to 51% in 2025** (Figure 6), with all 39 Washington counties recording new titles by the end of the period. The trailing three-year mean of statewide new titles rose every year to 54,199 in 2025.
 
 | County | New EV titles, 2010–2025 | Share of state total |
 |---|---|---|
@@ -129,7 +129,7 @@ King County's share of new EV titles fell from **64% in 2016 to 51% in 2025**, w
 
 : Table 4. Cumulative new EV titles by county, 2010–2025.
 
-Then growth stopped: statewide new titles fell **8.0% in 2025**, the first annual decline in the series (2024 grew 11.1% and 2023 grew 70.6%). Two readings are consistent with the data. The diffusion reading is that adoption has moved past the early-adopter counties and growth is now limited by the size of the remaining market. The policy reading is that the federal clean-vehicle credit, which buyers could claim at the point of sale, ended in autumn 2025, removing a large and highly visible discount. This project can separate neither, because it holds no data on incentives or household decisions — a limitation returned to in §8.
+Then growth stalled: statewide new titles fell **8.0% in 2025** (4,598 fewer titles), after growth of 70.6% in 2023 and 11.1% in 2024. The series has dipped before, in 2015 (−10.4%) and 2019 (−6.2%), but those were falls of 485 and 789 titles; 2025 is the first decline since 2019 and by far the largest in absolute terms. Two readings are consistent with the data. The diffusion reading is that adoption has moved past the early-adopter counties and growth is now limited by the size of the remaining market. The policy reading is that the federal clean-vehicle credit, which buyers could claim at the point of sale, ended in autumn 2025, removing a large and highly visible discount. This project can separate neither, because it holds no data on incentives or household decisions — a limitation returned to in §8.
 
 ![Figure 6. King County's share of new EV titles fell from 64% in 2016 to 51% in 2025.](figures/fig06_king_share_new_titles.png)
 
@@ -149,31 +149,31 @@ The regression therefore asks a *local* question: after controlling for model ye
 |---|---|---|
 | Range, per mile below 30 | −0.0387 | −3.8% per mile |
 | Range, extra per mile at 30+ | +0.0411 | +4.2 percentage points per mile |
-| Level shift at 30 miles | +0.0459 | **+4.7%**, 95% CI [4.1%, 5.4%], p ≈ 1 × 10⁻⁷ |
+| Level shift at 30 miles | +0.0459 | **+4.7%**, 95% CI [2.9%, 6.5%], p ≈ 1 × 10⁻⁷ |
 | Model year | +0.1242 | +13.2% per year newer |
-| Odometer, per mile | −0.00001 | −9.5% per 10,000 miles |
+| Odometer, per mile | −0.000007 | −6.7% per 10,000 miles |
 
-: Table 3. OLS on log sale price, HC3 errors, n = 72,674, R² = 0.510.
-
-Two things follow. First, the threshold has a detectable signature: a used EV just above 30 miles sells about 4.7% above the trend implied by shorter-range cars of the same age and mileage. That is a plausible eligibility premium — the 30-mile cutoff is what made a used EV qualify for Washington's exemption — but at 4.7% it is far smaller than the value of the exemption itself, which is what one would expect if buyers value eligibility but also discount the hassle of proving it. Second, the slope flips: below 30 miles each extra mile *lowers* price by 3.8% (shorter-range cars in that band are newer plug-ins), while above 30 miles each mile *raises* it by 0.4%. The interaction (+4.2 points, CI [3.96, 4.26]) is the statistical statement of that break.
+: Table 5. OLS on log sale price, HC3 errors, n = 72,674, R² = 0.510.
 
 ![Figure 8. Fitted log price either side of the cutoff, holding year and odometer at their means.](figures/fig16_rq4_segmented_fit.png)
 
-![Figure 9. Coefficients with 95% intervals; the threshold jump is small but precisely estimated.](figures/fig17_rq4_coefficients.png)
+Two things follow. First, the threshold has a detectable signature: a used EV just above 30 miles sells about 4.7% above the trend implied by shorter-range cars of the same age and mileage (Figure 8). That is consistent with an eligibility premium, since 30 miles of range is one of the conditions for a used EV to qualify for Washington's exemption. Whether 4.7% is large or small relative to the exemption cannot be judged here, because the exemption's value depends on price caps and local tax rates that this data does not hold (§8). Second, the slope flips: below 30 miles each extra mile *lowers* price by 3.8%, while above 30 miles each mile *raises* it by 0.2%. The negative slope below the line holds year and odometer fixed, so it most likely reflects which makes and models sit in that band, which the model cannot see (§8). The interaction (+4.2 points per mile, 95% CI [4.0, 4.4]; Figure 9) is the statistical statement of that break.
+
+![Figure 9. Coefficients with 95% intervals; the threshold jump is small but clearly above zero.](figures/fig17_rq4_coefficients.png)
+
+A raw comparison inside a narrow window makes the same point more sharply. Restricting to cars listed at 25–29 miles versus 30–34 miles — where model generations are closer than in the full sample — the median price jumps from **\$26,998 to \$34,776**, a raw gap of +29% that is far larger than the model's +4.7% discontinuity. The difference is composition: once model year and odometer are held fixed, most of the gap disappears, so an unadjusted comparison overstates the threshold's association with price roughly sixfold. That gap is the reason RQ4 reports a regression rather than a difference in medians. The adjusted figure (2.9%–6.5%) is the defensible one; the raw 29% is an upper bound that mixes the threshold with vehicle age and wear.
 
 ![Figure 10. Every zero range in D2 is labelled "not researched" in D1 — never a short range.](figures/fig13_range_vs_d1_label.png)
 
 Figure 10 is the evidence behind the zero-range rule. It cross-tabulates each D2 range group against D1's eligibility label: the grey share is vehicles that have left the fleet, and the zero group is uniformly labelled "range not researched". Treating those 932,319 rows as short-range cars would have put them in the below-30 group and corrupted both RQ4 tests.
 
-A raw comparison inside a narrow window makes the same point more sharply. Restricting to cars listed at 25–29 miles versus 30–34 miles — where model generations are closer than in the full sample — the median price jumps from **\$26,998 to \$34,776**, a raw gap of +29% that is far larger than the model's +4.7% discontinuity. The difference is composition: cars just above 30 miles in this window are newer and better equipped, so an unadjusted comparison overstates the threshold's effect roughly sixfold. That gap is the reason RQ4 reports a regression rather than a difference in medians, and it is also the honest bound on how much the threshold is worth: somewhere between 5% (holding age and wear fixed) and 29% (raw), with the lower figure the defensible one.
-
-Model diagnostics support the specification: residuals are close to symmetric (skew −0.43) and R² is 0.51, but Breusch-Pagan rejects constant variance (p < 0.001), which is why the reported errors are HC3 rather than classical. The point estimates are unaffected; only their intervals would have been overstated.
+Model diagnostics support the specification: residuals are close to symmetric (skew −0.43) and R² is 0.51, but Breusch-Pagan rejects constant variance (p < 0.001), which is why the reported errors are HC3 rather than classical. The point estimates are unaffected; only classical intervals would have been wrong, because they assume constant variance.
 
 ## 8. Impact and Limitations
 
 **Who benefits from this analysis.** State agencies that design EV incentives gain a measured picture of where the benefit lands: adoption is concentrated 5.3× in the richest quartile, and the used market is the mechanism by which cars later reach poorer ZIPs. Municipal and utility planners can read the same numbers as a charging-infrastructure priority map. The result that matters most for policy is the combination: a purchase subsidy that looks regressive in year one is partly a supply program for the used market in year ten.
 
-**Who is excluded — and by the data, not just by policy.** Three exclusions are structural. First, ZIP-level income is built from *tax filers*; households that do not file are absent, and they are disproportionately low-income, so the measured income gradient is if anything understated at the bottom. Second, the IRS suppresses ZIPs below its disclosure rules and this analysis drops any ZIP with fewer than 100 returns, which removes exactly the small rural ZIPs where charging access is worst. Third, D1 records the address of registration, not of use: fleet vehicles registered to a business address (ZIP 98134's 1,126 EVs against 360 returns) inflate urban density and do not represent household adoption.
+**Who is excluded — and by the data, not just by policy.** Three exclusions are structural. First, ZIP-level income is built from *tax filers*; households that do not file are absent, and they are disproportionately low-income, so the measured income gradient is if anything understated at the bottom. Second, the IRS folds ZIPs too small to disclose into the `99999` code, which this analysis must drop, and that removes exactly the small rural ZIPs where charging access is worst. Third, D1 records the address of registration, not of use: fleet vehicles registered to a business address (ZIP 98134's 1,126 EVs against 360 returns) inflate urban density and do not represent household adoption.
 
 **Biases that could change the conclusions.** (i) *Survivor bias.* D1 is the current fleet; vehicles that were scrapped or exported are gone, so early-adoption failure is invisible. (ii) *Price missingness.* Only 9.1% of used transactions record a positive sale price, and the 92,726 usable sales are not a random sample of used sales — gift transfers and family sales, which likely favour lower-income buyers, are exactly the ones recorded at \$0. (iii) *Ecological inference.* Every result is about ZIP codes, not people; a ZIP with high average income contains low-income households, and nothing here licenses an individual-level claim. (iv) *Omitted vehicle identity.* The RQ4 model controls model year and odometer but not make and model, so part of the measured threshold jump could be a composition difference between the two sides.
 
@@ -185,13 +185,13 @@ Model diagnostics support the specification: residuals are close to symmetric (s
 
 **Multiple Datasets.** Met, and stronger than planned. Three datasets are combined in three joins: D1 × D3 for RQ1 (99.5% of EV rows matched), D2 × D3 for RQ2 (99.5% of acquisitions), and D2 × D1 for RQ4, where the join is what identifies "range not researched" — without D1's label, the 932,319 zero-range rows would look like short-range cars and RQ4 would be wrong. Before every merge the code asserts the join key is unique on the "one" side, so no merge can silently duplicate rows.
 
-**Result Validity.** Met. Four tests are reported with their assumptions checked against the data rather than asserted: Spearman's ρ with a *stratified* permutation (a statewide shuffle understates the null because density varies 2%–97% between regions), a bootstrap interval, a chi-square with Cramér's V and a one-per-vehicle robustness run, and for RQ4 both a rank test chosen because price is skewed (skewness 1.75 after the price rule) and an OLS with HC3 errors chosen because Breusch-Pagan rejects constant variance. The EDA changed two of these designs — the stratification and the log/robust specification — which is what assumption checking is for.
+**Result Validity.** Met. Four tests are reported with their assumptions checked against the data rather than asserted: Spearman's ρ with a *stratified* permutation (a statewide shuffle misstates the null because the share of ZIPs above the statewide median density ranges from 2% to 97% across regions), a bootstrap interval, a chi-square with Cramér's V and a one-per-vehicle robustness run, and for RQ4 both a rank test chosen because price is skewed (skewness 1.75 after the price rule) and an OLS with HC3 errors chosen because Breusch-Pagan rejects constant variance. The EDA changed two of these designs — the stratification and the log/robust specification — which is what assumption checking is for.
 
 No goal was scaled back. The initial EDA draft reported a flat used share; the audit that found the renewal coding turned that into the project's strongest result, so the work grew rather than shrank.
 
 ## 10. Work Plan Evaluation
 
-Tasks 1–2 (downloaders, loaders, cleaning) were budgeted at 10 hours and took about 1.5, because missingness is 0.005% and no imputation was needed. Task 3 (EDA) was budgeted at 4 hours and its first pass took 2.5 — but the estimate was wrong in a way worth recording: the effort did not go into missing values, it went into *coding conventions*. Renewals coded as used, zero meaning unresearched, IRS pseudo-ZIPs, and dates typed into price fields each required an audit pass against the raw files, and each changed a research question's measurement.
+Tasks 1–2 (downloaders, loaders, cleaning) were budgeted at 10 hours and took about 1.5, because at most 0.004% of cells are missing in any file and no imputation was needed. Task 3 (EDA) was budgeted at 4 hours and its first pass took 2.5 — but the estimate was wrong in a way worth recording: the effort did not go into missing values, it went into *coding conventions*. Renewals coded as used, zero meaning unresearched, IRS pseudo-ZIPs, and dates typed into price fields each required an audit pass against the raw files, and each changed a research question's measurement.
 
 Tasks 4–6 (tests, models, report) were estimated at 20 hours. The reality is close to that, with one addition: a type-annotation pass over all modules after TA feedback, which also served as a second review of every signature. The planned decision log `notes/eda.md` became §6 and `notes/results.json`. The project ran on Python 3.9.6 rather than the planned 3.11; every pinned package supports it.
 

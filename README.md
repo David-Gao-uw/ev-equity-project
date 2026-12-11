@@ -16,7 +16,8 @@ Income, secondary markets, and policy thresholds in Washington State electric ve
 | `notes/eda_stats.json` | Every EDA number quoted in `eda.pdf`, as computed |
 | `notes/results.json` | Every result quoted in `report.pdf`, as computed |
 | `report.md`, `style_report.css`, `build_report_pdf.sh` | Final report source and its build script |
-| `report.pdf` | The submitted final report (Part 3) |
+| `report.pdf` | The final report (Part 3) |
+| `slides.md`, `style_slides.css`, `build_slides_pdf.sh`, `slides.pdf` | Presentation slides (Part 4) and their build |
 | `eda_report.md`, `style_eda.css`, `build_eda_pdf.sh`, `eda.pdf` | The Part 2 EDA report and its build, kept for provenance |
 
 ## Reproducing the analysis
@@ -33,6 +34,9 @@ MPLCONFIGDIR=.mplcache python src/eda_report.py   # EDA: fig01-fig14, notes/eda_
 MPLCONFIGDIR=.mplcache python src/analysis.py     # final: fig15-fig17, notes/results.json
 ```
 
+Expected run time on a laptop: `download.py` depends on your connection,
+`eda_report.py` and `analysis.py` take about 15 seconds each.
+
 `src/eda_report.py` regenerates the EDA figures and `notes/eda_stats.json`;
 `src/analysis.py` regenerates the final figures and `notes/results.json`.
 Both reports quote those JSON files directly, so prose and computation cannot
@@ -43,18 +47,36 @@ The report was computed from data downloaded on **2026-11-18**. The two DOL
 datasets are live and refreshed monthly, so a later download will differ
 slightly; `src/download.py` prints `CHANGED` when it does.
 
+### Where each report figure comes from
+
+Report figures are numbered in order of appearance, so their numbers differ
+from the file names:
+
+| Report figure | File | Written by |
+| --- | --- | --- |
+| Figure 1 | `figures/fig09_ev_density_vs_income.png` | `src/eda_report.py` |
+| Figure 2 | `figures/fig10_ev_density_by_quartile.png` | `src/eda_report.py` |
+| Figure 3 | `figures/fig15_rq1_bootstrap.png` | `src/analysis.py` |
+| Figure 4 | `figures/fig11_used_share_by_quartile.png` | `src/eda_report.py` |
+| Figure 5 | `figures/fig12_acquisitions_by_quartile.png` | `src/eda_report.py` |
+| Figure 6 | `figures/fig06_king_share_new_titles.png` | `src/eda_report.py` |
+| Figure 7 | `figures/fig14_price_by_range.png` | `src/eda_report.py` |
+| Figure 8 | `figures/fig16_rq4_segmented_fit.png` | `src/analysis.py` |
+| Figure 9 | `figures/fig17_rq4_coefficients.png` | `src/analysis.py` |
+| Figure 10 | `figures/fig13_range_vs_d1_label.png` | `src/eda_report.py` |
+
 ## Tests and style
 
 ```bash
-python -m pytest tests/ -q      # 41 tests, about 30 s with data/ present
+MPLCONFIGDIR=.mplcache python -m pytest tests/ -q   # 41 tests, about 20 s with data/ present
 python -m flake8 src/ tests/
 ```
 
 ## Rebuilding the PDFs
 
-`./build_report_pdf.sh` (final report) and `./build_eda_pdf.sh` (Part 2 EDA)
-both convert their Markdown source to HTML with pandoc, print it with headless
-Microsoft Edge, and stamp page numbers with `pypdf` and `reportlab` (both in
+`./build_report_pdf.sh` (final report), `./build_slides_pdf.sh` (slides) and
+`./build_eda_pdf.sh` (Part 2 EDA) all convert their Markdown source to HTML
+with pandoc, print it with headless Microsoft Edge, and stamp page numbers with `pypdf` and `reportlab` (both in
 `requirements.txt`). The build scripts are optional: the PDFs are committed,
 and reproducing the numbers does not require rebuilding them.
 

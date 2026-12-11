@@ -23,6 +23,7 @@
     "bev_p": 2.655235688440143e-299,
     "bev_cramers_v": 0.0676,
     "bev_min_expected": 6487.1,
+    "bev_test_vehicles": 302726,
     "quartile_median_income": {
       "1": 65.3,
       "2": 82.9,
@@ -222,6 +223,17 @@
     "interaction_pct_per_mile": 4.196,
     "jump_at_30_log": 0.045896,
     "jump_at_30_pct": 4.697,
+    "jump_at_30_pct_ci": [
+      2.931,
+      6.492
+    ],
+    "interaction_pct_ci": [
+      4.038,
+      4.354
+    ],
+    "slope_above_pct_per_mile": 0.238,
+    "model_year_pct": 13.225,
+    "odometer_pct_per_10k_miles": -6.723,
     "slope_below_pct_per_mile": -3.799,
     "r_squared": 0.5101,
     "residual_skew": -0.4335,
